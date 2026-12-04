@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+
+.DS_Store
+Icon?
+.vscode/
+
+__pycache__/
+*.pyc
+.venv/
+venv/
