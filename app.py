@@ -14,10 +14,11 @@ os.environ["LANGSMITH_API_KEY"] = os.getenv("LANGCHAIN_API_KEY")
 ## API'S
 
 @app.post("/blogs")
-## Whenever I pass a POST then I should bea ble to retrieve key-value pairs
+## Whenever I pass a POST then I should be able to retrieve key-value pairs
 async def create_blogs(request:Request):
     data = await request.json()
     topic = data.get("topic" , "") ## Either give topic or empty value
+    language = data.get("language", '')
 
 
     ## get the LLM object
@@ -26,7 +27,12 @@ async def create_blogs(request:Request):
 
     ## get the graph
     graph_builder = GraphBuilder(llm)
-    if topic:
+    if topic and language: 
+        graph = graph_builder.setup_graph(usecase="language")
+        ## so that we can assign {current_language} in blog_node.py
+        state = graph.invoke({"topic":topic , "current_language":language.lower()})
+
+    elif topic:
         graph = graph_builder.setup_graph(usecase="topic")
         ## so that we can assign {topic} in blog_node.py
         state = graph.invoke({"topic":topic}) 
